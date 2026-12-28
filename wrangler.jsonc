@@ -1,0 +1,15 @@
+﻿{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "nwo-backend",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nwo-database",
+      "database_id": "local-nwo-database",
+      "remote": false
+    }
+  ]
+}

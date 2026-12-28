@@ -1,0 +1,28 @@
+{
+  "name": "nwo-backend",
+  "version": "1.0.0",
+  "description": "Server-side source for New World Order. No API or database has been implemented yet. Planned modules include accounts, alliances, scores and stadium assignments. Keep credentials, exports and player data out of this public repository.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/praveen9705/NWO-Backend.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/praveen9705/NWO-Backend/issues"
+  },
+  "homepage": "https://github.com/praveen9705/NWO-Backend#readme",
+  "devDependencies": {
+    "@inquirer/prompts": "^10.0.3",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  }
+}
