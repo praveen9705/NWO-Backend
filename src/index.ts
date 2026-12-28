@@ -1,3 +1,7 @@
+import { getRecruitmentRequests } from "./recruitment/requests";
+import { reviewRecruitmentRequest } from "./recruitment/review";
+import { manageRecruiterBadge } from "./admin/recruiter-badge";
+import { getRecruiters } from "./admin/recruiters";
 import { reviewPlayerRequest } from "./leader/review-request";
 import { getPlayerRequests } from "./leader/player-requests";
 import { leaderLogin, leaderMe, leaderLogout } from "./leader/auth";
@@ -16,6 +20,21 @@ export default {
     const url = new URL(request.url);
 
     try {
+
+      if (
+        url.pathname === "/api/leader/recruitment" &&
+        request.method === "GET"
+      ) {
+        return await getRecruitmentRequests(request, env);
+      }
+
+      if (
+        url.pathname === "/api/leader/recruitment/review" &&
+        request.method === "POST"
+      ) {
+        return await reviewRecruitmentRequest(request, env);
+      }
+
 
       if (
         url.pathname === "/api/registration/alliances" &&
@@ -84,6 +103,22 @@ export default {
         request.method === "POST"
       ) {
         return await reviewPlayerRequest(request, env);
+      }
+
+
+      if (
+        url.pathname === "/api/admin/recruiters" &&
+        request.method === "GET"
+      ) {
+        return await getRecruiters(request, env);
+      }
+
+
+      if (
+        url.pathname === "/api/admin/recruiters/badge" &&
+        request.method === "POST"
+      ) {
+        return await manageRecruiterBadge(request, env);
       }
 
       if (url.pathname === "/api/health" && request.method === "GET") {
