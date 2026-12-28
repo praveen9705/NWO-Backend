@@ -1,3 +1,10 @@
+import { reviewPlayerRequest } from "./leader/review-request";
+import { getPlayerRequests } from "./leader/player-requests";
+import { leaderLogin, leaderMe, leaderLogout } from "./leader/auth";
+import { reviewLeaderRequest } from "./admin/review-leader";
+import { getLeaderRequests } from "./admin/leader-requests";
+import { register } from "./registration/register";
+import { getAvailableAlliances } from "./registration/alliances";
 import { updateWebsiteContent } from "./website/update-content";
 import { login } from "./auth/login";
 import { me } from "./auth/me";
@@ -9,6 +16,76 @@ export default {
     const url = new URL(request.url);
 
     try {
+
+      if (
+        url.pathname === "/api/registration/alliances" &&
+        request.method === "GET"
+      ) {
+        return await getAvailableAlliances(env);
+      }
+
+
+      if (
+        url.pathname === "/api/auth/register" &&
+        request.method === "POST"
+      ) {
+        return await register(request, env);
+      }
+
+
+      if (
+        url.pathname === "/api/admin/leader-requests" &&
+        request.method === "GET"
+      ) {
+        return await getLeaderRequests(request, env);
+      }
+
+
+      if (
+        url.pathname === "/api/admin/leader-requests/review" &&
+        request.method === "POST"
+      ) {
+        return await reviewLeaderRequest(request, env);
+      }
+
+
+      if (
+        url.pathname === "/api/leader/login" &&
+        request.method === "POST"
+      ) {
+        return await leaderLogin(request, env);
+      }
+
+      if (
+        url.pathname === "/api/leader/me" &&
+        request.method === "GET"
+      ) {
+        return await leaderMe(request, env);
+      }
+
+      if (
+        url.pathname === "/api/leader/logout" &&
+        request.method === "POST"
+      ) {
+        return await leaderLogout(request, env);
+      }
+
+
+      if (
+        url.pathname === "/api/leader/player-requests" &&
+        request.method === "GET"
+      ) {
+        return await getPlayerRequests(request, env);
+      }
+
+
+      if (
+        url.pathname === "/api/leader/player-requests/review" &&
+        request.method === "POST"
+      ) {
+        return await reviewPlayerRequest(request, env);
+      }
+
       if (url.pathname === "/api/health" && request.method === "GET") {
         await env.DB.prepare(
           "SELECT id FROM users LIMIT 1"
