@@ -1,3 +1,6 @@
+import { characters } from "./player/characters";
+import { playerLeaderboard } from "./player/leaderboard";
+import { playerLogin, playerMe, playerLogout } from "./player/auth";
 import { getRecruitmentRequests } from "./recruitment/requests";
 import { reviewRecruitmentRequest } from "./recruitment/review";
 import { manageRecruiterBadge } from "./admin/recruiter-badge";
@@ -20,6 +23,36 @@ export default {
     const url = new URL(request.url);
 
     try {
+
+      if (
+        url.pathname === "/api/player/login" &&
+        request.method === "POST"
+      ) {
+        return await playerLogin(request, env);
+      }
+
+      if (/^\/api\/(player|admin|leader)\/characters(\/|$)/.test(url.pathname)) {
+        return await characters(request, env);
+      }
+
+      if (url.pathname === "/api/player/leaderboard" && request.method === "GET") {
+        return await playerLeaderboard(request, env);
+      }
+
+      if (
+        url.pathname === "/api/player/me" &&
+        request.method === "GET"
+      ) {
+        return await playerMe(request, env);
+      }
+
+      if (
+        url.pathname === "/api/player/logout" &&
+        request.method === "POST"
+      ) {
+        return await playerLogout(request, env);
+      }
+
 
       if (
         url.pathname === "/api/leader/recruitment" &&
